@@ -20,7 +20,7 @@ public class Coin : MonoBehaviour
         if (other.gameObject.CompareTag("Player") == false)
             return;
 
-        PlayerKeyMove player = other.gameObject.GetComponent<PlayerKeyMove>();
+        var player = other.gameObject.GetComponent<PlayerScoreController>();
         //  플레이어 컴포넌트가 없는 경우. 즉 null인 경우.
         if (player == null)
             return;

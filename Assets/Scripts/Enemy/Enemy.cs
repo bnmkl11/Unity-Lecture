@@ -25,5 +25,17 @@ public class Enemy : MonoBehaviour
         }
     }
 
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("Player") == false)
+            return;
+
+        var player = other.GetComponent<PlayerRigidbodyMove>();
+        if (player == null)
+            return;
+
+        player.InitPosition();
+    }
+
 
 }
