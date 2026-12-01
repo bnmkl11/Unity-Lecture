@@ -20,13 +20,8 @@ public class Coin : MonoBehaviour
         if (other.gameObject.CompareTag("Player") == false)
             return;
 
-        var player = other.gameObject.GetComponent<PlayerScoreController>();
-        //  플레이어 컴포넌트가 없는 경우. 즉 null인 경우.
-        if (player == null)
-            return;
+        GameManager.Instance.AddScore(score);
 
-        // 플레이어의 점수를 증가시켜주는 기능을 만들어야 한다.
-        player.AddScore(score);
         Destroy(gameObject);
     }
 

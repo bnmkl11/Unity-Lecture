@@ -7,10 +7,7 @@ public class Goal : MonoBehaviour
         if (other.gameObject.CompareTag("Player") == false)
             return;
 
-        var player = other.GetComponent<PlayerScoreController>();
-        if (player == null)
-            return;
+        GameManager.Instance.PlayerVictory();
 
-        Debug.Log($"Clear!!!!! Á¡¼ö : {player.Score}");
     }
 }
