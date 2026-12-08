@@ -23,12 +23,14 @@ public class PlayerShooter : MonoBehaviour
             // 레이캐스트에 맞는 오브젝트가 존재한다 라는 뜻.
             if (hit.collider.CompareTag("Target"))
             {
-                // 점수 증가는 좀있다 작성.
+                Enemy enemy = hit.collider.GetComponent<Enemy>();
+                if (enemy != null)
+                {
+                    GameManager.Instance.AddScore(enemy.Score);
+                }
 
+                Destroy(hit.collider.gameObject);
             }
-
-            Destroy(hit.collider.gameObject);
         }
     }
-
 }

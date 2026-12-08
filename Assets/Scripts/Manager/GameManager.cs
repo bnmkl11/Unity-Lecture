@@ -1,3 +1,4 @@
+using Unity.Properties;
 using UnityEngine;
 
 
@@ -5,10 +6,24 @@ using UnityEngine;
 public class GameManager : Singleton<GameManager>
 {
     private int score;
+    private Timer timer;
+
+    private void Awake()
+    {
+        timer = GameObject.FindAnyObjectByType<Timer>();
+        timer.gameObject.SetActive(false);
+    }
+
+    // 초기화 하는 메소드.
+    public void Init()
+    {
+        
+    }
 
     public void AddScore(int score)
     {
         this.score += score;
+        Debug.Log($"지금 점수는 : {this.score}");
     }
 
     /// <summary>
@@ -17,5 +32,13 @@ public class GameManager : Singleton<GameManager>
     public void PlayerVictory()
     {
         Debug.Log($"Clear!!!!! 점수 : {score}");
+    }
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.G))
+        {
+            timer.StartTimer();
+        }
     }
 }

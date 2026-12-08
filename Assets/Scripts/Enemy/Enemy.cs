@@ -3,6 +3,33 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
+    [SerializeField]
+    private int score = 1;
+
+    public int Score
+    {
+        get
+        {
+            if (isMoving)
+            {
+                return score * 2;
+            }
+
+            return score;
+        }
+    }
+
+    [SerializeField]
+    private bool isMoving = false;
+
+    public bool IsMoving
+    {
+        get
+        {
+            return isMoving;
+        }
+    }
+
     private int hp = 5;
 
     public int Hp

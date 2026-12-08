@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 3597170758486568033}
   m_Layer: 0
   m_Name: Enemy
-  m_TagString: Enemy
+  m_TagString: Target
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -149,3 +149,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80dcd67de9c0f1c4bb5b61932da0433d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  score: 1
